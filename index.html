@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Внутренняя и внешняя торговля в эпоху Шейбанидов</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); line-height:1.55; }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(420px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{ display:block; opacity:1; transform: translateY(0); }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{ margin:0; font-size:14px; line-height:1.35; color:rgba(234,240,248,.92); }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    .key-points{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
+      margin:14px 0 4px;
+    }
+    .key-point{
+      padding:11px 12px;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(15,27,43,.25);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .key-point b{ color:var(--gold); }
+    .role-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:10px;
+      margin-top:12px;
+    }
+    .role-card{
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.18);
+      background:rgba(15,27,43,.25);
+      min-height:96px;
+    }
+    .role-card b{ color:#fff; display:block; margin-bottom:6px; }
+    .role-card span{ color:rgba(234,240,248,.88); font-size:14px; line-height:1.35; }
+
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 120px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{ border-top:1px solid rgba(255,255,255,.06); }
+    .mini-timeline .tl-year{ font-weight:800; color:#fff; font-size:14px; letter-spacing:.3px; opacity:.95; }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%; top:12px;
+      transform:translateX(-50%);
+      width:2px; height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{ color:rgba(234,240,248,.92); font-size:14px; line-height:1.35; }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    .cause-chain{
+      display:flex;
+      align-items:stretch;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .cause-step{
+      flex:1 1 140px;
+      padding:11px;
+      text-align:center;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(15,27,43,.30);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .cause-arrow{ align-self:center; color:var(--gold); font-size:22px; font-weight:800; }
+
+    .glossary-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+    .glossary-card{
+      position:relative;
+      overflow:hidden;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.22);
+      background:rgba(15,27,43,.28);
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .glossary-card:hover{ transform:translateY(-2px); border-color:rgba(212,175,55,.42); background:rgba(15,27,43,.42); }
+    .glossary-card::before{
+      content:"";
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:3px;
+      background:linear-gradient(to bottom, var(--gold), rgba(212,175,55,.12));
+    }
+    .glossary-term{ margin:0 0 6px; color:#fff; font-size:16px; font-weight:800; letter-spacing:.15px; }
+    .glossary-def{ margin:0; color:rgba(234,240,248,.90); font-size:14px; line-height:1.42; }
+
+    .check{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.28);
+    }
+    .prac-item{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.22);
+    }
+    .prac-q{ color:#fff; margin-bottom:10px; }
+    .prac-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .prac-select{
+      flex:1;
+      min-width:240px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(10,18,30,.55);
+      color:var(--text);
+      outline:none;
+    }
+    .prac-select:focus{ border-color: rgba(212,175,55,.45); box-shadow:0 0 0 4px rgba(212,175,55,.12); }
+    .prac-badge{
+      min-width:52px;
+      text-align:center;
+      font-size:12px;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .prac-hint{ margin-top:8px; font-size:12px; color:rgba(183,195,214,.9); }
+    .prac-ok .prac-badge{ border-color: rgba(46, 213, 115, .45); background: rgba(46, 213, 115, .12); }
+    .prac-bad .prac-badge{ border-color: rgba(255, 71, 87, .45); background: rgba(255, 71, 87, .12); }
+    .prac-actions{ margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .prac-btn{
+      border:1px solid rgba(212,175,55,.35);
+      background:rgba(212,175,55,.10);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      transition:transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    .prac-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+    .prac-btn.ghost{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); color:rgba(234,240,248,.92); }
+    .defs{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .defs b{ color:#fff; }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{ text-align:center; font-size:14px; color:rgba(234,240,248,.92); }
+
+    @media (max-width: 740px){
+      header h1{ display:block; font-size:21px; margin-top:8px; }
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 96px 14px 1fr; }
+      .prac-select{ width:100%; min-width:unset; }
+      .prac-badge{ width:100%; }
+      .key-points, .glossary-grid, .role-grid{ grid-template-columns:1fr; }
+      .cause-arrow{ width:100%; text-align:center; transform:rotate(90deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>Внутренняя и внешняя торговля в эпоху Шейбанидов</h1>
+  </header>
+
+  <div class="container">
+    <section>
+      <h2>Введение в тему</h2>
+      <p>
+        Сегодня мы изучаем тему <b>«Внутренняя и внешняя торговля в эпоху Шейбанидов»</b>.
+        На уроке мы узнаем, как развивались <span class="mark" data-title="Рынок" data-desc="Место торговли, где встречались продавцы и покупатели, а товары получали цену.">рынки</span>,
+        какие товары привозили иностранные <span class="mark" data-title="Купец" data-desc="Человек, занимавшийся торговлей, перевозкой и продажей товаров.">купцы</span>,
+        какие <span class="mark" data-title="Монеты" data-desc="Денежные знаки, необходимые для торговли, налогов и расчётов.">монеты</span>
+        использовались и какую роль играли <span class="mark" data-title="Налоги" data-desc="Обязательные платежи населения и хозяйств в пользу государства.">налоги</span>
+        в жизни государства.
+      </p>
+      <p>
+        Главное правило темы: торговля оживает там, где есть товар, дорога, деньги и доверие к расчётам.
+        Если убрать хотя бы один элемент, караван превращается в очень дорогую прогулку по степи.
+      </p>
+    </section>
+
+    <section>
+      <h2>Факторы развития торговли</h2>
+      <p>
+        Торговля развивалась благодаря росту <span class="mark" data-title="Ремесленничество" data-desc="Производство изделий мастерами: тканей, бумаги, посуды, металлических изделий и других товаров.">ремесленничества</span>,
+        оживлению городов, <span class="mark" data-title="Караванные пути" data-desc="Торговые маршруты, по которым купцы перевозили товары между городами и странами.">караванным путям</span>
+        и спросу на товары. Чем больше мастера производили тканей, бумаги, посуды и металлических изделий, тем активнее становилась
+        <span class="mark" data-title="Внутренняя торговля" data-desc="Торговля товарами внутри государства между городами, селениями, ремесленными центрами и рынками.">внутренняя торговля</span>
+        и <span class="mark" data-title="Внешняя торговля" data-desc="Торговля с другими странами и регионами через караваны, купцов и торговые пути.">внешняя торговля</span>.
+      </p>
+      <div class="key-points">
+        <div class="key-point"><b>Ремёсла:</b> ткани, бумага, керамика, металлические изделия.</div>
+        <div class="key-point"><b>Города:</b> рынки, мастерские, склады, места обмена.</div>
+        <div class="key-point"><b>Караваны:</b> связь между регионами и странами.</div>
+        <div class="key-point"><b>Спрос:</b> чем нужнее товар, тем активнее торговля.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Бухара — международный торговый центр</h2>
+      <p>
+        <span class="mark" data-title="Бухара" data-desc="Один из крупнейших торговых центров эпохи Шейбанидов.">Бухара</span>
+        была одним из крупных торговых центров. Английский дипломат
+        <span class="mark" data-title="Антони Дженкинсон" data-desc="Английский дипломат, торговый агент и путешественник XVI века, оставивший сведения о Бухаре и торговле в Средней Азии.">Антони Дженкинсон</span>
+        писал, что в Бухару ежегодно приезжали купцы большими <span class="mark" data-title="Караван" data-desc="Группа торговцев с вьючными животными, перевозившая товары на большие расстояния.">караванами</span>
+        из Индии, Персии, Балха, России и других стран. Это показывает международное значение города.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Бухара как торговый центр" title="Бухара как торговый центр">
+        <div class="caption">Бухара — центр караванной торговли</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Товары индийских купцов</h2>
+      <p>
+        Иностранные купцы привозили в Мавераннахр товары из своих стран, а обратно увозили местную продукцию.
+        Индийские торговцы привозили драгоценные камни, жемчуг, сахар, хну, шафран, парчу, батист, сандаловое дерево и редкие ткани.
+      </p>
+      <div class="role-grid">
+        <div class="role-card"><b>Драгоценности</b><span>Камни и жемчуг — дорогие товары для знати и богатых покупателей.</span></div>
+        <div class="role-card"><b>Пряности и краски</b><span>Шафран, хна, сурьма — товары высокого спроса.</span></div>
+        <div class="role-card"><b>Ткани</b><span>Парча, батист и редкие ткани усиливали внешнюю торговлю.</span></div>
+      </div>
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Караван с товарами" title="Караван с товарами">
+        <div class="caption">Караван перевозил ценные товары на большие расстояния</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Специализированные рынки Самарканда</h2>
+      <p>
+        Внутренняя торговля была связана с городскими рынками. Бабур отмечал, что в Самарканде для каждого промысла существовал отдельный
+        <span class="mark" data-title="Специализированный рынок" data-desc="Рынок, где продавались товары одного определённого вида или изделия одного ремесла.">специализированный рынок</span>.
+        Это был удобный порядок: ремесленники и покупатели знали, где искать нужный товар. Почти как торговый центр, только без эскалаторов.
+      </p>
+      <div class="cause-chain" aria-label="Как работал специализированный рынок">
+        <div class="cause-step">Мастер производил товар</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Товар попадал на свой базар</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Покупатель быстрее находил нужное</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Городская торговля оживлялась</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Денежное обращение</h2>
+      <p>
+        Торговля невозможна без денег. В эпоху Шейбанидов в обращении были золотые монеты —
+        <span class="mark" data-title="Ашрафий" data-desc="Золотая монета, находившаяся в обращении в эпоху Шейбанидов.">ашрафий</span>,
+        серебряные монеты — <span class="mark" data-title="Танга" data-desc="Серебряная монета, использовавшаяся в денежном обращении.">танга</span>,
+        <span class="mark" data-title="Тангача" data-desc="Разновидность серебряной монеты меньшего достоинства.">тангача</span>
+        и <span class="mark" data-title="Хани" data-desc="Серебряная монета периода Шейбанидов.">хани</span>,
+        а также медные монеты — <span class="mark" data-title="Мис динар / динар" data-desc="Медные монеты, изготовленные из смеси серебра и меди.">мис динар</span>
+        и динар. Самая мелкая медная монета называлась <span class="mark" data-title="Пуль" data-desc="Наименьшая медная монета в денежной системе Шейбанидов.">пуль</span>.
+      </p>
+      <div class="role-grid">
+        <div class="role-card"><b>Золото</b><span>Ашрафий — крупная и ценная монета.</span></div>
+        <div class="role-card"><b>Серебро</b><span>Танга, тангача, хани — основа расчётов.</span></div>
+        <div class="role-card"><b>Медь</b><span>Мис динар, динар и пуль — мелкое обращение.</span></div>
+      </div>
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Монеты эпохи Шейбанидов" title="Монеты эпохи Шейбанидов">
+        <div class="caption">Деньги укрепляли торговлю, налоги и расчёты</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Денежные реформы</h2>
+      <p>
+        Мухаммад Шейбани-хан провёл <span class="mark" data-title="Денежная реформа" data-desc="Изменение порядка чеканки и обращения монет для укрепления расчётов и торговли.">денежную реформу</span>
+        и ввёл чеканку серебряных и медных монет одинакового веса — <b>5,2 грамма</b>.
+        Позже из-за роста цены серебра Абдулла-хан II провёл новую реформу и усилил централизацию чеканки монет.
+      </p>
+      <div class="cause-chain" aria-label="Зачем нужна денежная реформа">
+        <div class="cause-step">Монеты должны быть стабильными</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Купцам легче считать</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Налоги проще собирать</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Государство укрепляет контроль</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Монетные дворы</h2>
+      <p>
+        Главным <span class="mark" data-title="Монетный двор" data-desc="Место, где чеканились монеты; главным центром чеканки была Бухара.">монетным двором</span>
+        стала Бухара, но монеты также чеканились в Балхе, Самарканде и Ташкенте.
+        Денежная система была важна для торговли, налогов и расчётов. Когда монета стабильна, торговцу легче вести дела, а государству — собирать доходы.
+      </p>
+      <div class="key-points">
+        <div class="key-point"><b>Бухара:</b> главный центр чеканки.</div>
+        <div class="key-point"><b>Балх:</b> один из центров выпуска монет.</div>
+        <div class="key-point"><b>Самарканд:</b> важный город торговли и чеканки.</div>
+        <div class="key-point"><b>Ташкент:</b> также участвовал в монетном обращении.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Налоги и повинности</h2>
+      <p>
+        Налоговая система была сложной. Основным земельным налогом был
+        <span class="mark" data-title="Харадж / мол" data-desc="Основной земельный налог, взимавшийся с земледельцев.">харадж / мол</span>.
+        С садовых и бахчевых земель брали <span class="mark" data-title="Танаба" data-desc="Налог с садовых и бахчевых земель.">танабу</span>,
+        с клеверника — <span class="mark" data-title="Алуфа" data-desc="Налог с клеверника.">алуфу</span>.
+        Также население платило <span class="mark" data-title="Закят" data-desc="Обязательный налог в мусульманских государствах, составлявший 1/40 часть прибыли.">закят</span>.
+        Кочевники могли платить закят товаром, например овцами.
+      </p>
+      <div class="role-grid">
+        <div class="role-card"><b>Харадж / мол</b><span>Основной земельный налог с земледельцев.</span></div>
+        <div class="role-card"><b>Танаба и алуфа</b><span>Налоги с садов, бахчей и клеверника.</span></div>
+        <div class="role-card"><b>Закят</b><span>Одна сороковая часть прибыли.</span></div>
+      </div>
+      <p>
+        Кроме денежных налогов существовали <span class="mark" data-title="Трудовая повинность" data-desc="Обязательные работы населения: строительство и ремонт оросительных систем, крепостей, цитаделей и городских стен.">трудовые повинности</span>: строительство и ремонт оросительных систем, крепостей, цитаделей и городских стен.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Налоги и торговля" title="Налоги и торговля">
+        <div class="caption">Налоги обеспечивали содержание государства, войска и управления</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Итоги темы</h2>
+      <p>
+        Подводя итоги нашей темы, важно запомнить, что торговля в эпоху Шейбанидов развивалась благодаря ремеслу, городским рынкам,
+        караванным связям и денежным реформам. Бухара и Самарканд были важными торговыми центрами, куда приезжали купцы из разных стран.
+      </p>
+      <p>
+        Для торговли были нужны стабильные деньги, поэтому правители проводили денежные реформы и развивали монетную систему.
+        Но вместе с торговлей существовала и налоговая нагрузка: население платило харадж, закят, танабу, алуфу и выполняло трудовые повинности.
+        Поэтому экономика Шейбанидов держалась на трёх основах: <b>товар, деньги и налоги</b>. Без них государство, как базар без продавцов, долго не протянет.
+      </p>
+      <div class="cause-chain" aria-label="Основа экономики торговли">
+        <div class="cause-step">Ремесло создаёт товар</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Караваны связывают рынки</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Монеты упрощают расчёты</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Налоги содержат государство</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Мини-таймлайн</h2>
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row"><div class="tl-year">XVI век</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Эпоха Шейбанидов:</strong> развитие внутренней и внешней торговли, рынков, караванных связей и денежного обращения.</div></div>
+        <div class="tl-row"><div class="tl-year">XVI век</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Бухара:</strong> ежегодные съезды купцов и караваны из Индии, Персии, Балха, России и других стран.</div></div>
+        <div class="tl-row"><div class="tl-year">Шейбани-хан</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Денежная реформа:</strong> чеканка серебряных и медных монет одинакового веса — 5,2 грамма.</div></div>
+        <div class="tl-row"><div class="tl-year">Абдулла-хан II</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Новая реформа:</strong> усиление централизации чеканки монет из-за роста цены серебра.</div></div>
+        <div class="tl-row"><div class="tl-year">Постоянно</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Налоги:</strong> харадж, танаба, алуфа, закят, тагар, ашлыг и трудовые повинности поддерживали государственные расходы.</div></div>
+        <div class="tl-note">Золотые выделения — термины и важные понятия. Наведи курсор или тапни на телефоне, чтобы увидеть определение.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Словарь темы</h2>
+      <div class="glossary-grid">
+        <article class="glossary-card">
+          <h3 class="glossary-term">Внутренняя торговля</h3>
+          <p class="glossary-def">Торговля товарами внутри государства между городами, селениями, ремесленными центрами и рынками.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Внешняя торговля</h3>
+          <p class="glossary-def">Торговля с другими странами и регионами через караваны, купцов и торговые пути.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Караван</h3>
+          <p class="glossary-def">Группа торговцев с вьючными животными, перевозившая товары на большие расстояния.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Купец</h3>
+          <p class="glossary-def">Человек, занимавшийся торговлей, перевозкой и продажей товаров.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Антони Дженкинсон</h3>
+          <p class="glossary-def">Английский дипломат, торговый агент и путешественник XVI века, оставивший сведения о Бухаре и торговле в Средней Азии.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Бухара</h3>
+          <p class="glossary-def">Один из крупнейших торговых центров эпохи Шейбанидов, куда приезжали купцы из Индии, Персии, Балха, России и других стран.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Специализированный рынок</h3>
+          <p class="glossary-def">Рынок, где продавались товары одного определённого вида или изделия одного ремесла.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Насыщенный рынок</h3>
+          <p class="glossary-def">Рынок, на котором товаров много, выбор широкий, а покупатели могут сравнивать качество и цену.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Ненасыщенный рынок</h3>
+          <p class="glossary-def">Рынок, где товаров не хватает, спрос выше предложения, поэтому нужные товары становятся особенно ценными.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Ремесленничество</h3>
+          <p class="glossary-def">Производство изделий мастерами; развитие ремёсел усиливало внутреннюю и внешнюю торговлю.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Ашрафий</h3>
+          <p class="glossary-def">Золотая монета, находившаяся в обращении в эпоху Шейбанидов.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Танга</h3>
+          <p class="glossary-def">Серебряная монета, использовавшаяся в денежном обращении.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Тангача</h3>
+          <p class="glossary-def">Разновидность серебряной монеты меньшего достоинства.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Хани</h3>
+          <p class="glossary-def">Серебряная монета периода Шейбанидов.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Мис динар / динар</h3>
+          <p class="glossary-def">Медные монеты, изготовленные из смеси серебра и меди.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Пуль</h3>
+          <p class="glossary-def">Наименьшая медная монета в денежной системе Шейбанидов.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Денежная реформа</h3>
+          <p class="glossary-def">Изменение порядка чеканки и обращения монет; такие реформы проводили Мухаммад Шейбани-хан и Абдулла-хан II.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Монетный двор</h3>
+          <p class="glossary-def">Место, где чеканились монеты; главным центром чеканки была Бухара, также монеты выпускались в Балхе, Самарканде и Ташкенте.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Харадж / мол</h3>
+          <p class="glossary-def">Основной земельный налог, взимавшийся с земледельцев.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Танаба</h3>
+          <p class="glossary-def">Налог с садовых и бахчевых земель.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Алуфа</h3>
+          <p class="glossary-def">Налог с клеверника.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Танабона</h3>
+          <p class="glossary-def">Общее название налогов танаба и алуфа.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Ихраджат</h3>
+          <p class="glossary-def">Различные налоги, собиравшиеся для содержания ханского дворца, администрации и военных сил.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Закят</h3>
+          <p class="glossary-def">Обязательный налог в мусульманских государствах, составлявший 1/40 часть прибыли.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Тагар</h3>
+          <p class="glossary-def">Налог или сбор для снабжения войск.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Ашлыг</h3>
+          <p class="glossary-def">Налог на продовольствие для воинов и корм для лошадей и верблюдов.</p>
+        </article>
+        <article class="glossary-card">
+          <h3 class="glossary-term">Трудовая повинность</h3>
+          <p class="glossary-def">Обязательные работы населения: строительство и ремонт оросительных систем, крепостей, цитаделей и городских стен.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Проверьте себя</h2>
+      <div class="check" id="practice">
+        <p style="margin:0; color:rgba(234,240,248,.92)">
+          Выберите правильные определения.
+        </p>
+        <div class="prac-grid" style="margin-top:12px; display:grid; gap:10px;">
+          <div class="prac-item" data-id="internal_trade">
+            <div class="prac-q"><b>Внутренняя торговля</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="internal_trade">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: где происходит обмен товарами?</div>
+          </div>
+          <div class="prac-item" data-id="external_trade">
+            <div class="prac-q"><b>Внешняя торговля</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="external_trade">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: торговля за пределами государства.</div>
+          </div>
+          <div class="prac-item" data-id="caravan">
+            <div class="prac-q"><b>Караван</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="caravan">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: товары не телепортировались, их везли.</div>
+          </div>
+          <div class="prac-item" data-id="jenkinson">
+            <div class="prac-q"><b>Антони Дженкинсон</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="jenkinson">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: английский наблюдатель XVI века.</div>
+          </div>
+          <div class="prac-item" data-id="special_market">
+            <div class="prac-q"><b>Специализированный рынок</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="special_market">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: каждый промысел имел своё место.</div>
+          </div>
+          <div class="prac-item" data-id="ashrafiy">
+            <div class="prac-q"><b>Ашрафий</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="ashrafiy">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: самая дорогая монета из списка.</div>
+          </div>
+          <div class="prac-item" data-id="tanga">
+            <div class="prac-q"><b>Танга</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="tanga">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: серебро в денежной системе.</div>
+          </div>
+          <div class="prac-item" data-id="money_reform">
+            <div class="prac-q"><b>Денежная реформа</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="money_reform">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: изменение правил чеканки монет.</div>
+          </div>
+          <div class="prac-item" data-id="mint">
+            <div class="prac-q"><b>Монетный двор</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="mint">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: там рождались деньги, но без волшебства.</div>
+          </div>
+          <div class="prac-item" data-id="kharaj">
+            <div class="prac-q"><b>Харадж / мол</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="kharaj">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: налог с земли.</div>
+          </div>
+          <div class="prac-item" data-id="zakat">
+            <div class="prac-q"><b>Закят</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="zakat">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: одна сороковая часть прибыли.</div>
+          </div>
+          <div class="prac-item" data-id="labor_duty">
+            <div class="prac-q"><b>Трудовая повинность</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="labor_duty">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: обязанность работать на государственные нужды.</div>
+          </div>
+        </div>
+        <div class="prac-actions">
+          <button class="prac-btn" id="btnCheck" type="button">✅ Проверить</button>
+          <button class="prac-btn ghost" id="btnShow" type="button">👀 Показать правильные</button>
+          <button class="prac-btn ghost" id="btnReset" type="button">♻️ Сбросить</button>
+          <span class="prac-score" id="pracScore" style="margin-left:auto; color:rgba(234,240,248,.9);"></span>
+        </div>
+        <div class="defs">
+          <div><b>Запомнить:</b> торговля держалась на товарах, караванах, монетах и налогах.</div>
+          <div><b>Самые частые ловушки:</b> ашрафий — монета, харадж — налог, монетный двор — место чеканки, а не дворец хана.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Дополнительная информация</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное — подсказка появится. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">&copy; 2026 Leader IT — Внутренняя и внешняя торговля в эпоху Шейбанидов</div>
+    </div>
+  </footer>
+
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+      let hideTimer = null;
+      let lockedByTap = false;
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 140) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || 'Важно';
+        tpBadge.textContent = 'Определение';
+        tpDesc.textContent  = el.getAttribute('data-desc') || 'Добавь data-desc у выделения.';
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => { if (!pop.classList.contains('show')) pop.style.display = 'none'; }, 140);
+      }
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => { if (!lockedByTap) hide(); }, 120);
+      }
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => { lockedByTap = false; clearTimeout(hideTimer); showFor(el); });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) { lockedByTap = false; hide(); }
+          else { lockedByTap = true; showFor(t); }
+        } else { lockedByTap = false; hide(); }
+      }, {passive:true});
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape'){ lockedByTap = false; hide(); } });
+    })();
+
+    (function(){
+      const LS_KEY = 'practice:sheybanids_trade:select:v1';
+      const CORRECT = {
+        "internal_trade": "internal_trade_a",
+        "external_trade": "external_trade_a",
+        "caravan": "caravan_a",
+        "jenkinson": "jenkinson_a",
+        "special_market": "special_market_a",
+        "ashrafiy": "ashrafiy_a",
+        "tanga": "tanga_a",
+        "money_reform": "money_reform_a",
+        "mint": "mint_a",
+        "kharaj": "kharaj_a",
+        "zakat": "zakat_a",
+        "labor_duty": "labor_duty_a"
+};
+      const OPTIONS = {
+        "internal_trade": [
+                {
+                        "id": "internal_trade_a",
+                        "text": "торговля товарами внутри государства между городами, селениями и рынками"
+                },
+                {
+                        "id": "internal_trade_b",
+                        "text": "обязательная работа населения на строительстве крепостей"
+                },
+                {
+                        "id": "internal_trade_c",
+                        "text": "золотая монета эпохи Шейбанидов"
+                },
+                {
+                        "id": "internal_trade_d",
+                        "text": "место чеканки монет"
+                }
+        ],
+        "external_trade": [
+                {
+                        "id": "external_trade_a",
+                        "text": "торговля с другими странами и регионами через купцов, караваны и торговые пути"
+                },
+                {
+                        "id": "external_trade_b",
+                        "text": "налог с садовых и бахчевых земель"
+                },
+                {
+                        "id": "external_trade_c",
+                        "text": "рынок, где продаётся товар одного промысла"
+                },
+                {
+                        "id": "external_trade_d",
+                        "text": "мелкая медная монета"
+                }
+        ],
+        "caravan": [
+                {
+                        "id": "caravan_a",
+                        "text": "группа торговцев с вьючными животными, перевозившая товары на большие расстояния"
+                },
+                {
+                        "id": "caravan_b",
+                        "text": "серебряная монета периода Шейбанидов"
+                },
+                {
+                        "id": "caravan_c",
+                        "text": "общий налог с танабы и алуфы"
+                },
+                {
+                        "id": "caravan_d",
+                        "text": "дворцовая служба при хане"
+                }
+        ],
+        "jenkinson": [
+                {
+                        "id": "jenkinson_a",
+                        "text": "английский дипломат, торговый агент и путешественник XVI века, оставивший сведения о Бухаре"
+                },
+                {
+                        "id": "jenkinson_b",
+                        "text": "правитель, перенёсший столицу в Бухару"
+                },
+                {
+                        "id": "jenkinson_c",
+                        "text": "купец из Индии, привозивший жемчуг и сахар"
+                },
+                {
+                        "id": "jenkinson_d",
+                        "text": "главный судья Бухары"
+                }
+        ],
+        "special_market": [
+                {
+                        "id": "special_market_a",
+                        "text": "рынок, где продавались товары одного вида или изделия одного ремесла"
+                },
+                {
+                        "id": "special_market_b",
+                        "text": "налог для снабжения войск"
+                },
+                {
+                        "id": "special_market_c",
+                        "text": "монета одинакового веса 5,2 грамма"
+                },
+                {
+                        "id": "special_market_d",
+                        "text": "крупная караванная дорога в Индию"
+                }
+        ],
+        "ashrafiy": [
+                {
+                        "id": "ashrafiy_a",
+                        "text": "золотая монета, находившаяся в обращении в эпоху Шейбанидов"
+                },
+                {
+                        "id": "ashrafiy_b",
+                        "text": "налог с клеверника"
+                },
+                {
+                        "id": "ashrafiy_c",
+                        "text": "торговая площадь Самарканда"
+                },
+                {
+                        "id": "ashrafiy_d",
+                        "text": "обязательная трудовая работа"
+                }
+        ],
+        "tanga": [
+                {
+                        "id": "tanga_a",
+                        "text": "серебряная монета, использовавшаяся в денежном обращении"
+                },
+                {
+                        "id": "tanga_b",
+                        "text": "медная монета самого малого достоинства"
+                },
+                {
+                        "id": "tanga_c",
+                        "text": "земельный налог"
+                },
+                {
+                        "id": "tanga_d",
+                        "text": "редкая ткань индийских купцов"
+                }
+        ],
+        "money_reform": [
+                {
+                        "id": "money_reform_a",
+                        "text": "изменение порядка чеканки и обращения монет для укрепления расчётов и торговли"
+                },
+                {
+                        "id": "money_reform_b",
+                        "text": "ежегодный съезд купцов в Бухаре"
+                },
+                {
+                        "id": "money_reform_c",
+                        "text": "налог на продовольствие для воинов"
+                },
+                {
+                        "id": "money_reform_d",
+                        "text": "рынок, где не хватает товаров"
+                }
+        ],
+        "mint": [
+                {
+                        "id": "mint_a",
+                        "text": "место, где чеканились монеты; главным центром была Бухара"
+                },
+                {
+                        "id": "mint_b",
+                        "text": "караванный сбор с иностранных купцов"
+                },
+                {
+                        "id": "mint_c",
+                        "text": "вид дорогой ткани"
+                },
+                {
+                        "id": "mint_d",
+                        "text": "человек, занимавшийся перевозкой товаров"
+                }
+        ],
+        "kharaj": [
+                {
+                        "id": "kharaj_a",
+                        "text": "основной земельный налог, взимавшийся с земледельцев"
+                },
+                {
+                        "id": "kharaj_b",
+                        "text": "серебряная монета меньшего достоинства"
+                },
+                {
+                        "id": "kharaj_c",
+                        "text": "товар индийских торговцев"
+                },
+                {
+                        "id": "kharaj_d",
+                        "text": "группа торговцев с животными"
+                }
+        ],
+        "zakat": [
+                {
+                        "id": "zakat_a",
+                        "text": "обязательный налог в мусульманских государствах, составлявший 1/40 часть прибыли"
+                },
+                {
+                        "id": "zakat_b",
+                        "text": "налог с садовых и бахчевых земель"
+                },
+                {
+                        "id": "zakat_c",
+                        "text": "медная монета из смеси серебра и меди"
+                },
+                {
+                        "id": "zakat_d",
+                        "text": "рынок с большим количеством товаров"
+                }
+        ],
+        "labor_duty": [
+                {
+                        "id": "labor_duty_a",
+                        "text": "обязательные работы населения, например ремонт оросительных систем, крепостей и городских стен"
+                },
+                {
+                        "id": "labor_duty_b",
+                        "text": "золотая монета Бухарского монетного двора"
+                },
+                {
+                        "id": "labor_duty_c",
+                        "text": "налог с клеверника"
+                },
+                {
+                        "id": "labor_duty_d",
+                        "text": "торговля с другими странами"
+                }
+        ]
+};
+      const wrap = document.getElementById('practice');
+      if (!wrap) return;
+      const selects = Array.from(wrap.querySelectorAll('.prac-select'));
+      const scoreEl = document.getElementById('pracScore');
+      const btnCheck = document.getElementById('btnCheck');
+      const btnShow  = document.getElementById('btnShow');
+      const btnReset = document.getElementById('btnReset');
+      function shuffle(arr){
+        const a = arr.slice();
+        for (let i=a.length-1; i>0; i--){
+          const j = Math.floor(Math.random()*(i+1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function buildOptions(){
+        selects.forEach(sel => {
+          const key = sel.dataset.key;
+          const list = shuffle(OPTIONS[key] || []);
+          sel.querySelectorAll('option:not(:first-child)').forEach(o => o.remove());
+          list.forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt.id;
+            o.textContent = opt.text;
+            sel.appendChild(o);
+          });
+        });
+      }
+      function setState(itemEl, state, badgeText){
+        itemEl.classList.remove('prac-ok','prac-bad');
+        if (state === 'ok') itemEl.classList.add('prac-ok');
+        if (state === 'bad') itemEl.classList.add('prac-bad');
+        const badge = itemEl.querySelector('.prac-badge');
+        if (badge) badge.textContent = badgeText || '';
+      }
+      function load(){
+        try{
+          const raw = localStorage.getItem(LS_KEY);
+          if(!raw) return;
+          const data = JSON.parse(raw);
+          selects.forEach(sel => { const key = sel.dataset.key; if (data[key]) sel.value = data[key]; });
+        }catch(e){}
+      }
+      function save(){
+        const data = {};
+        selects.forEach(sel => data[sel.dataset.key] = sel.value || '');
+        try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){}
+      }
+      function checkAll(){
+        let okCount = 0;
+        selects.forEach(sel => {
+          const item = sel.closest('.prac-item');
+          const key = sel.dataset.key;
+          const val = sel.value;
+          if (!val){ setState(item, 'bad', '❗ выбери'); return; }
+          if (val === CORRECT[key]){ okCount++; setState(item, 'ok', '✅ верно'); }
+          else { setState(item, 'bad', '❌ нет'); }
+        });
+        scoreEl.textContent = `Результат: ${okCount} / ${selects.length}`;
+        save();
+      }
+      function showCorrect(){ selects.forEach(sel => { const key = sel.dataset.key; sel.value = CORRECT[key]; }); checkAll(); }
+      function resetAll(){
+        selects.forEach(sel => sel.value = '');
+        wrap.querySelectorAll('.prac-item').forEach(item => setState(item, '', ''));
+        scoreEl.textContent = '';
+        try{ localStorage.removeItem(LS_KEY); }catch(e){}
+        buildOptions();
+      }
+      btnCheck.addEventListener('click', checkAll);
+      btnShow.addEventListener('click', showCorrect);
+      btnReset.addEventListener('click', resetAll);
+      selects.forEach(sel => sel.addEventListener('change', () => save()));
+      buildOptions();
+      load();
+    })();
+  </script>
+</body>
+</html>
